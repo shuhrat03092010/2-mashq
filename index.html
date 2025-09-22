@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSORIKA</title>
+
+    <script type="text/javascript" nonce="a9e05822233b424a91efac9a65a"
+        src="//local.adguard.org?ts=1757944541443&amp;type=content-script&amp;dmn=turakulovshoxjaxon485-hue.github.io&amp;pth=%2Fshoxjahon.%2F&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script>
+    <script type="text/javascript" nonce="a9e05822233b424a91efac9a65a"
+        src="//local.adguard.org?ts=1757944541443&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script>
+    <script type="text/javascript" nonce="53d448e214c94b718551814c6a0"
+        src="//local.adguard.org?ts=1755056907122&amp;type=content-script&amp;dmn=islombekrustamov.github.io&amp;pth=%2Fportfolia.F37islom%2F&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script>
+    <script type="text/javascript" nonce="53d448e214c94b718551814c6a0"
+        src="//local.adguard.org?ts=1755056907122&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: rgb(97, 172, 82);
+            color: #ff1818;
+            scroll-behavior: smooth;
+        }
+
+        .section-heading {
+            color: rgb(97, 172, 82);
+            border-bottom: 2px solid #f4f6f7;
+            padding-bottom: 0.75rem;
+            margin-bottom: 4rem;
+            display: inline-block;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .card {
+            background-color: rgb(97, 172, 82);
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 20px rgba(252, 249, 249, 0.658);
+            padding: 2.5rem;
+            transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out, background-color 0.4s ease;
+            border: 1px solid #f80000;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(253, 115, 1, 0.5);
+            background-color: #deec11;/
+        }
+
+        .btn-primary {
+            background-color: #ffc99d;
+            color: #dd1515;
+            padding: 1.1rem 2.8rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease;
+            box-shadow: 0 6px 12px rgba(238, 1, 1, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #c73a41;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(228, 158, 205, 0.5);
+        }
+
+        .text-gradient-hero {
+            background: linear-gradient(to right, #ff0000, #1100ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .social-icon {
+            filter: invert(95%);
+
+            transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .social-icon:hover {
+            filter: invert(100%) drop-shadow(0 0 10px rgba(184, 8, 8, 0.6));
+            transform: scale(1.15);
+        }
+
+        .hero-section {
+            background: radial-gradient(circle at top left, #e78d596b 0%, #01fc873b 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="%233f3f6e" /></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)" /></svg>');
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header class="bg-white-950 shadow-2xl py-5  top-0 z-50">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-4xl font-black text-gradient-hero">SENSORIKA</a>
+            <ul class="flex space-x-8">
+                <li><a href="#home"
+                        class="text-gray-300 hover:text-cyan-400 font-semibold transition duration-300 text-lg">Bosh
+                        Sahifa</a></li>
+                <li><a href="#skills"
+                        class="text-gray-300 hover:text-cyan-400 font-semibold transition duration-300 text-lg">sensorika
+                        haqida</a></li>
+                <li><a href="#projects"
+                        class="text-gray-300 hover:text-cyan-400 font-semibold transition duration-300 text-lg">top
+                        o'quvchilar</a></li>
+                <li><a href="#contact"
+                        class="text-gray-300 hover:text-cyan-400 font-semibold transition duration-300 text-lg">Aloqa</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-section text-white py-32 md:py-48 flex items-center justify-center min-h-screen-75">
+        <div class="container mx-auto px-6 text-center relative z-10 animate-fade-in-up">
+            <img src="https://sensorika.uz/templates/Default/images/logo.png" alt="Profil Rasmi"
+                class="rounded-full mx-auto mb-12 border-6 border-cyan-400 shadow-2xl animate-pulse-slow">
+            <h1 class="text-6xl md:text-7xl font-extrabold mb-8 leading-tight text-gradient-hero">SENSORIKA O'QUV
+                MARKAZI</h1>
+            <p class="text-2xl md:text-3xl font-light mb-14 text-gray-300 max-w-4xl mx-auto">Navoiy Sensorika markazi
+            </p>
+        </div>
+    </section>
+
+
+    <section id="about" class="py-24 md:py-36 bg-gray-900">
+        <div class="container mx-auto px-6">
+
+
+            <section id="skills" class="py-24 md:py-36 bg-gray-950">
+                <div class="container mx-auto px-6">
+                    <center>
+                        <h2 class="text-5xl md:text-6xl font-bold text-center section-heading mx-auto mb-20">sensorika
+                            haqida</h2>
+                    </center>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto">
+
+                        <div class="card text-center">
+                            <h3 class="text-3xl font-bold mb-4 text-cyan-400">Bizning kurslarimiz:</h3>
+                            <p style="color: black;" class="text-gray-400 text-lg">
+                                <br>
+                                <p>Kompyuter savodhonligi</p>
+                                <br>
+                                <p>Front-End</p>
+                                <br>
+                                <p>Python</p>
+                                <br>
+                                <p>Back-End</p>
+                                <br>
+                                <p>3DsMAX</p>
+                        </div>
+
+                        <div class="card text-center">
+                            <h3 class="text-3xl font-bold mb-4 text-cyan-400">Yutuqlar</h3>
+                            <img src="https://sensorika.uz/uploads/posts/2023-10/1697800654_sevinova-jasmina-nodirovna-copy.jpg"
+                                alt="">
+                        </div>
+
+                        <div class="card text-center">
+                            <h3 class="text-3xl font-bold mb-4 text-cyan-400">Manzil:</h3>
+                            <p style="color: black;" class="text-gray-400 text-lg">Navoiy shahar</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="projects" class="py-24 md:py-36 bg-gray-900">
+                <div class="container mx-auto px-6">
+                    <center>
+
+                        <h2 class="text-5xl md:text-6xl font-bold text-center section-heading mx-auto mb-20">Top
+                            o'quvchilar</h2>
+                    </center>
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-8xl mx-auto">
+
+                        <div class="card">
+                            <img src="https://sensorika.uz/uploads/posts/2023-10/medium/1697973605_img_20231021_180034-copy.jpg"
+                                alt="Elektron Tijorat Veb-sayti"
+                                class="rounded-lg mb-6 w-full h-56 object-cover shadow-md border border-gray-700">
+                            <h3 class="text-2xl font-bold mb-3 text-cyan-400">SEVINOVA JASMINA</h3>
+                            <p style="color: black;" class="text-gray-400 mb-5 text-base">"Kompyuter savodxonligi" o'quv
+                                kursi bitiruvchisi</p>
+
+                        </div>
+
+                        <div class="card">
+                            <img src="https://sensorika.uz/uploads/posts/2023-10/medium/1697083970_photo_2023-10-12_08-50-03-3.jpg"
+                                alt="Mobil Ilova Dizayni"
+                                class="rounded-lg mb-6 w-full h-56 object-cover shadow-md border border-gray-700">
+                            <h3 class="text-2xl font-bold mb-3 text-cyan-400">MUHIDDINOVA LAYLO</h3>
+                            <p style="color: black;" class="text-gray-400 mb-5 text-base">"Kompyuter savodxonligi" o'quv
+                                kursi bitiruvchisi</p>
+
+
+                        </div>
+
+                        <div class="card">
+                            <img src="https://sensorika.uz/uploads/posts/2024-05/medium/1716373980_photo_48_2024-05-22_14-45-36.jpg"
+                                alt="Korporativ Veb-sayt"
+                                class="rounded-lg mb-6 w-full h-56 object-cover shadow-md border border-gray-700">
+                            <h3 class="text-2xl font-bold mb-3 text-cyan-400">SOYIBOV SARDORBEK</h3>
+                            <p style="color: black;" class="text-gray-400 mb-5 text-base">"Kompyuter savodxonligi" o'quv
+                                kursi bitiruvchisi</p>
+
+
+                        </div>
+
+                        <div class="card">
+                            <img src="https://sensorika.uz/uploads/posts/2023-04/medium/1680875967_photo_2023-04-06_20-14-42.jpg"
+                                alt="Ma'lumotlar Paneli"
+                                class="rounded-lg mb-6 w-full h-56 object-cover shadow-md border border-gray-700">
+                            <h3 class="text-2xl font-bold mb-3 text-cyan-400">KARIMOV SHOHJAXON</h3>
+                            <p style="color: black;" class="text-gray-400 mb-5 text-base">"Kompyuter savodxonligi" o'quv
+                                kursi bitiruvchisi</p>
+
+
+                        </div>
+
+                        <div class="card">
+
+                            <img src="https://sensorika.uz/uploads/posts/2022-01/medium/1643461000_toshova3.jpg"
+                                alt="Onlayn Ta'lim Platformasi"
+                                class="rounded-lg mb-6 w-full h-56 object-cover shadow-md border border-gray-700">
+                            <h3 class="text-2xl font-bold mb-3 text-cyan-400">TOSHOVA NAVRUZOY</h3>
+
+
+                            <p style="color: black;" class="text-gray-400 mb-5 text-base">"Kompyuter savodxonligi" o'quv
+                                kursi bitiruvchisi</p>
+
+
+                        </div>
+
+                        <div class="card">
+                            <img src="https://sensorika.uz/uploads/posts/2023-06/medium/1685676430_photo_2023-06-01_21-33-52.jpg"
+                                alt="Shaxsiy Blog"
+                                class="rounded-lg mb-6 w-full h-56 object-cover shadow-md border border-gray-700">
+                            <h3 class="text-2xl font-bold mb-3 text-cyan-400">SANAKULOVA ZARINA</h3>
+                            <p style="color: black;" class="text-gray-400 mb-5 text-base">"Kompyuter savodxonligi" o'quv
+                                kursi bitiruvchisi</p>
+
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="contact" class="py-24 md:py-36 bg-gray-950">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-5xl md:text-6xl font-bold section-heading mx-auto mb-20">Biz Bilan Bog'laning</h2>
+                    <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">Agar sizda SENSORIKA o'quv markazida o'qimoqchi bo'lsangiz!
+                        </p>
+                     
+                    <div class="flex flex-col items-center space-y-8 text-2xl">
+                        <p><strong class="text-cyan-400"></strong> <a href="mailto:turakuloffshox@gmail.com"
+                                class="text-gray-300 hover:text-cyan-400 transition duration-300" > https://sensorika.uz/</a>
+                        </p>
+                        <p><strong class="text-cyan-400">Telefon:</strong> <a href="tel:+998901234567"
+                                class="text-gray-300 hover:text-cyan-400 transition duration-300">+998 91 853 03 45</a>
+                        </p>
+                    </div>
+                </div>
+                
+            </section>
+              
+            <footer class="bg-gray-950 text-gray-600 py-10 border-t border-gray-800">
+                <div class="container mx-auto px-6 text-center text-base">
+                    <p class="mt-2"> <span class="text-cyan-400"></span>Xamidov Shuhrat
+                    </p>
+                </div>
+            </footer>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const cards = document.querySelectorAll('.card');
+
+                    const observerOptions = {
+                        root: null,
+                        rootMargin: '0px',
+                        threshold: 0.1
+                    };
+
+                    const observer = new IntersectionObserver((entries, observer) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, observerOptions);
+
+                    cards.forEach(card => {
+                        observer.observe(card);
+                    });
+                });
+            </script>
+</body>
+
+</html>
